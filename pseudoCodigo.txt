@@ -1,0 +1,60 @@
+// Definir uma lista vazia para armazenar as tarefas
+Definir lista_de_tarefas = []
+
+// Iniciar um loop principal que manterá o programa em execução
+Enquanto Verdadeiro:
+    // 1. Exibir o menu de opções para o usuário
+    Imprimir "--- Organizador de Tarefas ---"
+    Imprimir "1. Adicionar nova tarefa"
+    Imprimir "2. Visualizar todas as tarefas"
+    Imprimir "3. Remover uma tarefa"
+    Imprimir "4. Sair"
+    Imprimir "------------------------------"
+
+    // 2. Obter a escolha do usuário
+    Obter entrada do usuário como 'escolha'
+
+    // 3. Processar a escolha do usuário
+    Se escolha == "1":
+        // Opção Adicionar
+        Obter entrada do usuário como 'nova_tarefa'
+        Adicionar 'nova_tarefa' à lista_de_tarefas
+        Imprimir "Tarefa adicionada com sucesso!"
+
+    Senão Se escolha == "2":
+        // Opção Visualizar
+        Se lista_de_tarefas está vazia:
+            Imprimir "Não há tarefas para visualizar."
+        Senão:
+            Para cada 'tarefa' em 'lista_de_tarefas', com seu índice:
+                Imprimir (índice + 1) + ". " + tarefa
+
+    Senão Se escolha == "3":
+        // Opção Remover
+        Se lista_de_tarefas está vazia:
+            Imprimir "Não há tarefas para remover."
+        Senão:
+            // Primeiro, mostramos a lista para que o usuário saiba qual remover
+            Para cada 'tarefa' em 'lista_de_tarefas', com seu índice:
+                Imprimir (índice + 1) + ". " + tarefa
+
+            // Obter o número da tarefa a ser removida
+            Obter entrada do usuário como 'numero_tarefa_a_remover'
+            
+            // Validar se a entrada é um número e se está no alcance
+            Se 'numero_tarefa_a_remover' é um número válido e está entre 1 e o tamanho
+            da lista_de_tarefas:
+                Remover o item no índice ('numero_tarefa_a_remover' - 1) da 
+                lista_de_tarefas
+                Imprimir "Tarefa removida com sucesso!"
+            Senão:
+                Imprimir "Entrada inválida. Tente novamente."
+
+    Senão Se escolha == "4":
+        // Opção Sair
+        Imprimir "Saindo do programa. Até logo!"
+        Quebrar o loop (e encerrar o programa)
+
+    Senão:
+        // Opção inválida
+        Imprimir "Opção inválida. Por favor, escolha uma das opções do menu."
